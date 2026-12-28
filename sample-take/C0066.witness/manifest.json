@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0",
+  "take_id": "C0066",
+  "slate": "001_A_01",
+  "created_at": "2026-12-28T19:45:53+00:00",
+  "device": {
+    "model": "Synthetic iPhone Pro rig (generated sample)",
+    "ios_version": "26.0",
+    "sensors": [
+      "TrueDepth",
+      "LiDAR",
+      "IMU",
+      "Magnetometer",
+      "4-ch microphone"
+    ]
+  },
+  "capture": {
+    "resolution": "512x288",
+    "fps": 30,
+    "acam_fps": 24,
+    "codec": "H.264",
+    "color_space": "sRGB",
+    "timecode_start": "01:00:00:00",
+    "bitrate_mbps": 0.87,
+    "dropped_frames": 0,
+    "lens_mm": 50,
+    "aperture_f": 4.0,
+    "shutter_denom": 48,
+    "focus_m": 0.86,
+    "iso": 800,
+    "wb_k": 5200,
+    "zoom": "1.0x",
+    "temp_c": 36.4,
+    "disk_free_gb": 128.0,
+    "battery_pct": 86
+  },
+  "duration_sec": 1.6,
+  "frame_count": 48,
+  "intrinsics": {
+    "front": {
+      "fx": 640,
+      "fy": 640,
+      "cx": 256.0,
+      "cy": 144.0,
+      "width": 512,
+      "height": 288,
+      "sensor_width_mm": 36.0,
+      "focal_length_mm": 45.0
+    },
+    "rear": {
+      "fx": 341.3333,
+      "fy": 341.3333,
+      "cx": 256.0,
+      "cy": 144.0,
+      "width": 512,
+      "height": 288,
+      "sensor_width_mm": 36.0,
+      "focal_length_mm": 24.0
+    },
+    "acam": {
+      "fx": 711.1111,
+      "fy": 711.1111,
+      "cx": 256.0,
+      "cy": 144.0,
+      "width": 512,
+      "height": 288,
+      "sensor_width_mm": 36.0,
+      "focal_length_mm": 50.0
+    }
+  },
+  "truedepth_unit_m": 0.0001,
+  "lidar_unit_m": 0.001,
+  "tag_size_m": 0.08,
+  "tag_pitch_m": 0.1,
+  "rig_offset": {
+    "T_acam_from_iphone": [
+      -0.999920378,
+      -0.007913778,
+      -0.009829077,
+      0.006046025,
+      -0.006989774,
+      0.99585157,
+      -0.090723719,
+      0.082049301,
+      0.010506269,
+      -0.090647792,
+      -0.995827594,
+      0.012101549,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "calibration_method": "AprilTag 36h11 board, solvePnP + Kabsch over 6 views / 92 corners",
+    "reprojection_error_px": 0.0531
+  },
+  "audio": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "channels": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "file": "audio_4ch.wav",
+    "acam_delay_samples": 1187,
+    "acam_delay_sec": 0.0247292,
+    "acam_delay_frames": 0.7419,
+    "sync_method": "scipy.signal.correlate",
+    "sync_confidence": 0.9836
+  },
+  "scenes": [
+    {
+      "id": "original",
+      "label": "Original Room",
+      "light_probe": {
+        "key_dir": [
+          -0.38855,
+          0.32491,
+          0.86224
+        ],
+        "key_rgb": [
+          0.91121,
+          0.86446,
+          0.80247
+        ],
+        "fill_dir": [
+          -0.03236,
+          0.42807,
+          0.90317
+        ],
+        "fill_rgb": [
+          0.18493,
+          0.18725,
+          0.1806
+        ],
+        "rim_dir": [
+          0.21039,
+          0.72183,
+          -0.65932
+        ],
+        "rim_rgb": [
+          0.23018,
+          0.19006,
+          0.14939
+        ],
+        "ambient_rgb": [
+          0.06064,
+          0.05518,
+          0.04768
+        ]
+      }
+    },
+    {
+      "id": "workshop",
+      "label": "Wooden Workshop",
+      "bg_prefix": "bg_workshop_",
+      "composite_prefix": "comp_workshop_",
+      "light_probe": {
+        "key_dir": [
+          -0.64005,
+          0.3415,
+          0.68827
+        ],
+        "key_rgb": [
+          0.68792,
+          0.46717,
+          0.29852
+        ],
+        "fill_dir": [
+          0.94041,
+          0.09586,
+          0.32626
+        ],
+        "fill_rgb": [
+          0.02172,
+          0.08662,
+          0.15768
+        ],
+        "rim_dir": [
+          0.63238,
+          0.42983,
+          -0.64448
+        ],
+        "rim_rgb": [
+          0.78204,
+          0.3873,
+          0.14877
+        ],
+        "ambient_rgb": [
+          0.01633,
+          0.00018,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "canyon",
+      "label": "Desert Canyon",
+      "bg_prefix": "bg_canyon_",
+      "composite_prefix": "comp_canyon_",
+      "light_probe": {
+        "key_dir": [
+          -0.85454,
+          0.06768,
+          0.51496
+        ],
+        "key_rgb": [
+          2.46461,
+          1.57259,
+          0.86844
+        ],
+        "fill_dir": [
+          0.4163,
+          0.78729,
+          0.45482
+        ],
+        "fill_rgb": [
+          0.44368,
+          0.41153,
+          0.38982
+        ],
+        "rim_dir": [
+          -0.33323,
+          0.73651,
+          -0.58865
+        ],
+        "rim_rgb": [
+          0.46655,
+          0.29558,
+          0.26267
+        ],
+        "ambient_rgb": [
+          0.37192,
+          0.18829,
+          0.1222
+        ]
+      }
+    },
+    {
+      "id": "nebula",
+      "label": "Space Nebula",
+      "bg_prefix": "bg_nebula_",
+      "composite_prefix": "comp_nebula_",
+      "light_probe": {
+        "key_dir": [
+          -0.56535,
+          0.25984,
+          0.78285
+        ],
+        "key_rgb": [
+          0.32221,
+          0.20979,
+          0.5511
+        ],
+        "fill_dir": [
+          0.9308,
+          -0.00937,
+          0.36542
+        ],
+        "fill_rgb": [
+          0.02989,
+          0.05048,
+          0.12578
+        ],
+        "rim_dir": [
+          0.50295,
+          0.38792,
+          -0.77238
+        ],
+        "rim_rgb": [
+          0.21054,
+          0.48898,
+          0.81428
+        ],
+        "ambient_rgb": [
+          0.00723,
+          0.00595,
+          0.01609
+        ]
+      }
+    }
+  ],
+  "files": {
+    "pose_imu": "pose_imu.jsonl",
+    "truedepth_dir": "truedepth",
+    "lidar_dir": "lidar",
+    "front_rgb": "front_rgb.mp4",
+    "rear_rgb": "rear_rgb.mp4",
+    "acam_raw": "acam_raw.mp4",
+    "audio_4ch": "audio_4ch.wav",
+    "composited_dir": "composited",
+    "viewer_pack": "viewer_pack/viewer_pack.json"
+  },
+  "light_probe_frame": "neutral A-Cam axes: +X camera right, +Y up, +Z towards camera; directions point at the light"
+}
