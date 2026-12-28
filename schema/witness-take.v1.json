@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jcafazzo/witness-vfx/schema/witness-take.v1.json",
+  "title": "Witness VFX Take Bundle Manifest v1",
+  "description": "Standardized .witness take directory contract shared between WitnessCapture (iOS), witness_cli.py (offline Blender Cycles + relighting pipeline), and the Witness 10-panel 3D fusion viewer.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "take_id",
+    "slate",
+    "created_at",
+    "device",
+    "capture",
+    "duration_sec",
+    "frame_count",
+    "intrinsics",
+    "rig_offset",
+    "audio",
+    "files"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "take_id": { "type": "string", "examples": ["C0066"] },
+    "slate": { "type": "string", "examples": ["001_A_01"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "device": {
+      "type": "object",
+      "required": ["model", "ios_version", "sensors"],
+      "properties": {
+        "model": { "type": "string" },
+        "ios_version": { "type": "string" },
+        "sensors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": ["resolution", "fps", "codec", "color_space", "timecode_start"],
+      "properties": {
+        "resolution": { "type": "string" },
+        "fps": { "type": "number" },
+        "acam_fps": { "type": "number" },
+        "codec": { "type": "string" },
+        "color_space": { "type": "string" },
+        "timecode_start": { "type": "string" },
+        "bitrate_mbps": { "type": "number" },
+        "dropped_frames": { "type": "integer" },
+        "lens_mm": { "type": "number" },
+        "aperture_f": { "type": "number" },
+        "shutter_denom": { "type": "integer" },
+        "focus_m": { "type": "number" },
+        "iso": { "type": "integer" },
+        "wb_k": { "type": "integer" },
+        "zoom": { "type": "string" },
+        "temp_c": { "type": "number" },
+        "disk_free_gb": { "type": "number" },
+        "battery_pct": { "type": "integer" }
+      }
+    },
+    "duration_sec": { "type": "number" },
+    "frame_count": { "type": "integer", "minimum": 1 },
+    "intrinsics": {
+      "type": "object",
+      "required": ["front", "rear", "acam"],
+      "properties": {
+        "front": { "$ref": "#/$defs/cameraIntrinsics" },
+        "rear": { "$ref": "#/$defs/cameraIntrinsics" },
+        "acam": { "$ref": "#/$defs/cameraIntrinsics" }
+      }
+    },
+    "rig_offset": {
+      "type": "object",
+      "required": ["T_acam_from_iphone", "calibration_method"],
+      "properties": {
+        "T_acam_from_iphone": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 16,
+          "maxItems": 16
+        },
+        "calibration_method": { "type": "string" },
+        "reprojection_error_px": { "type": "number" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["sample_rate_hz", "bit_depth", "channels", "file"],
+      "properties": {
+        "sample_rate_hz": { "type": "integer" },
+        "bit_depth": { "type": "integer" },
+        "channels": { "type": "array", "items": { "type": "string" } },
+        "file": { "type": "string" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "bg_prefix": { "type": "string" },
+          "composite_prefix": { "type": "string" },
+          "light_probe": {
+            "type": "object",
+            "properties": {
+              "key_dir": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "key_rgb": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "fill_dir": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "fill_rgb": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "rim_dir": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "rim_rgb": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "ambient_rgb": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["pose_imu", "truedepth_dir", "lidar_dir", "front_rgb", "rear_rgb", "acam_raw", "audio_4ch"],
+      "properties": {
+        "pose_imu": { "type": "string" },
+        "truedepth_dir": { "type": "string" },
+        "lidar_dir": { "type": "string" },
+        "front_rgb": { "type": "string" },
+        "rear_rgb": { "type": "string" },
+        "acam_raw": { "type": "string" },
+        "audio_4ch": { "type": "string" },
+        "composited_dir": { "type": "string" },
+        "viewer_pack": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "cameraIntrinsics": {
+      "type": "object",
+      "required": ["fx", "fy", "cx", "cy", "width", "height"],
+      "properties": {
+        "fx": { "type": "number" },
+        "fy": { "type": "number" },
+        "cx": { "type": "number" },
+        "cy": { "type": "number" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "sensor_width_mm": { "type": "number" },
+        "focal_length_mm": { "type": "number" }
+      }
+    }
+  }
+}

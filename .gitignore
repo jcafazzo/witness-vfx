@@ -1,0 +1,22 @@
+# Python
+pipeline/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Node / Viewer
+viewer/node_modules/
+viewer/dist/
+.DS_Store
+
+# Xcode
+ios/**/DerivedData/
+ios/**/*.xcworkspace/xcuserdata/
+ios/**/*.xcodeproj/xcuserdata/
+ios/**/*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+
+# Large scratch / logs
+*.log
+/tmp/
+DerivedData/
